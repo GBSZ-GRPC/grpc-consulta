@@ -1,1 +1,41 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Consulta de regras</title><main><h1>Consulta de regras</h1><a href="https://chatgpt.com/?q=Leia%20https%3A%2F%2Fgbsz-grpc.github.io%2Fgrpc-consulta%2Fexemplo.txt%20e%20informe%20o%20saldo%20da%20simula%C3%A7%C3%A3o%20LUZ-42%20e%20a%20refer%C3%AAncia%20exata%20indicada%20na%20fonte.%20Se%20n%C3%A3o%20conseguir%20acessar%2C%20diga%20isso%20e%20n%C3%A3o%20invente.">Testar consulta com dados fictícios no ChatGPT</a></main></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src https://eljetjxnjurimgjamgzb.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Consulta de regras · GRPC</title>
+<link rel="stylesheet" href="portal.css">
+<script defer src="portal.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c514a"/><path d="M7 10Q15 10 20 14Q25 10 33 10V30Q25 29 20 33Q15 29 7 30Z" fill="none" stroke="white" stroke-width="2"/><path d="M22 11L13 23H20L17 31L27 18H20Z" fill="#a8f5ad"/></svg> GRPC <span>Consulta de regras</span></div><button id="sair" class="link" hidden>Sair</button></div></header>
+<main class="wrap">
+<section class="intro"><small>REGRAS DE COMERCIALIZAÇÃO</small><h1>O que você quer analisar?</h1><p>Consulte uma demanda, confira uma fórmula ou compare versões. Revise as fontes antes de abrir o ChatGPT.</p></section>
+<div class="grid"><section class="card">
+<form id="consulta">
+<label for="pergunta">Sua pergunta</label>
+<textarea id="pergunta" rows="4" maxlength="900" required placeholder="Digite uma chave REGRA, uma sigla ou o número do caderno e da linha"></textarea>
+<div class="chips"><button type="button">Explicar uma sigla</button><button type="button">Analisar demanda</button><button type="button">Comparar versões</button></div>
+<fieldset id="cred"><legend>Acesso individual</legend><div class="row"><label>Usuário<input id="usuario" autocomplete="username" required maxlength="40" autocapitalize="none"></label><label>Senha do portal<input id="senha" autocomplete="current-password" type="password" required></label></div><p class="hint">Use o acesso fornecido pelo responsável da área. Não é preciso ter conta no GitHub ou Supabase.</p></fieldset>
+<button class="primary" id="buscar">Preparar análise <span>→</span></button>
+</form>
+<section hidden id="previa">
+<label for="texto">Revise o conteúdo</label><p class="hint">Edite ou remova trechos confidenciais e dados pessoais. Só o texto abaixo será disponibilizado ao ChatGPT.</p>
+<textarea id="texto" rows="13" maxlength="18000"></textarea>
+<label class="agree"><input id="aprovar" type="checkbox">Autorizo o compartilhamento deste texto com o ChatGPT. Qualquer pessoa com o link poderá lê-lo por até 3 minutos. O chat pode reter uma cópia.</label>
+<button class="primary" disabled id="gerar">Criar link de 3 minutos</button>
+<button class="link" id="voltar">Editar pergunta</button>
+</section>
+<section hidden id="pronto"><h2>Consulta preparada</h2><p>Abra o ChatGPT e clique em <strong>Enviar</strong> na pergunta preenchida. Aguarde a leitura antes de revogar o link.</p><a id="abrir" class="primary" target="_blank" rel="noreferrer noopener">Abrir no ChatGPT <span>↗</span></a><p id="tempo"></p><button class="link" id="revogar">Revogar link e voltar</button></section>
+<p role="status" id="status"></p>
+</section>
+<aside><h2>Como funciona</h2>
+<ol><li><b>Faça sua pergunta</b><p>A API consulta a Appfire e o acervo de regras conforme o assunto.</p></li><li><b>Confira os trechos</b><p>Você decide o que pode ser compartilhado.</p></li><li><b>Abra o ChatGPT</b><p>Envie a pergunta preenchida. A leitura do link depende da busca na web disponível na conta.</p></li></ol>
+<hr><h2>Primeira vez aqui?</h2><p>Experimente com uma simulação fictícia, sem login ou dados internos.</p>
+<a id="demo" class="link" target="_blank" rel="noreferrer noopener">Testar exemplo no ChatGPT ↗</a>
+</aside></div>
+<footer>Uso interno · Confirme cálculos e vigência no PDF aplicável antes de tomar decisões.</footer>
+</main></body></html>
