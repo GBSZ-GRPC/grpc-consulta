@@ -1,0 +1,1 @@
+Simulação didática sem dados reais. A regra fictícia LUZ-42 determina que o saldo é o consumo menos o desconto, limitado a no mínimo zero. Neste exemplo o consumo vale 71 MWh e o desconto 19 MWh. A referência da simulação é IPÊ-7264.
