@@ -6,43 +6,43 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src https://eljetjxnjurimgjamgzb.supabase.co; base-uri 'none'; form-action 'none'">
-<title>Consulta de regras · GRPC</title>
+<title>Especialista em Regras CCEE · GRPC</title>
 <link rel="stylesheet" href="portal.css">
-<script defer src="portal.js?v=2"></script>
+<script defer src="portal.js?v=3"></script>
 </head>
 <body>
-<header><div class="wrap bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c514a"/><path d="M7 10Q15 10 20 14Q25 10 33 10V30Q25 29 20 33Q15 29 7 30Z" fill="none" stroke="white" stroke-width="2"/><path d="M22 11L13 23H20L17 31L27 18H20Z" fill="#a8f5ad"/></svg> GRPC <span>Consulta de regras</span></div><button id="sair" class="link" hidden>Sair</button></div></header>
+<header><div class="wrap bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c514a"/><path d="M7 10Q15 10 20 14Q25 10 33 10V30Q25 29 20 33Q15 29 7 30Z" fill="none" stroke="white" stroke-width="2"/><path d="M22 11L13 23H20L17 31L27 18H20Z" fill="#a8f5ad"/></svg> GRPC <span>Especialista em Regras CCEE</span></div><button id="sair" class="link" hidden>Sair</button></div></header>
 <main class="wrap">
-<section class="intro" id="intro"><small>REGRAS DE COMERCIALIZAÇÃO</small><h1>O que você quer analisar?</h1><p>Consulte uma demanda, confira uma fórmula ou compare versões. Revise as fontes antes de abrir o ChatGPT.</p></section>
-<section class="intro" id="introInstalar" hidden><small>PLUGIN PARA CHATGPT · VERSÃO 2.0</small><h1>Especialista em Regras CCEE</h1><p>Receba a skill e a configuração de acesso à API central da área.</p></section>
+<section class="intro" id="intro"><small>WORKBENCH DE REGRAS DE COMERCIALIZAÇÃO · V3.0</small><h1>O que você quer analisar?</h1><p>Prepare um dossiê auditado com dados atualizados do Jira (incluindo campos e comentários), fórmulas, dependências e PDFs oficiais — compatível com qualquer versão do ChatGPT (Plus ou Gratuito).</p></section>
+<section class="intro" id="introInstalar" hidden><small>PLUGIN PARA CHATGPT E CODEX · VERSÃO 3.0</small><h1>Especialista em Regras CCEE</h1><p>Instale o pacote institucional com acesso direto às 16 ferramentas de consulta, grafo de impactos, simulação matemática e leitura visual dos PDFs oficiais.</p></section>
 <div class="grid"><section class="card">
 <form id="consulta">
-<div id="pesquisa"><label for="pergunta">Sua pergunta</label>
-<textarea id="pergunta" rows="4" maxlength="900" required placeholder="Digite uma chave REGRA, uma sigla ou o número do caderno e da linha"></textarea>
-<div class="chips"><button type="button">Explicar uma sigla</button><button type="button">Analisar demanda</button><button type="button">Comparar versões</button></div>
+<div id="pesquisa"><label for="pergunta">Sua pergunta em linguagem natural</label>
+<textarea id="pergunta" rows="4" maxlength="1200" required placeholder="Ex.: Analise a REGRA-692 e proponha uma solução com testes."></textarea>
+<div class="chips"><button type="button">Explicar uma sigla</button><button type="button">Analisar demanda REGRA</button><button type="button">Avaliar impactos</button><button type="button">Comparar versões</button></div>
 </div>
-<div hidden id="opcoes"><h2>Antes de baixar</h2><p>No ChatGPT pelo navegador, confira se há a opção <strong>Plugins → + → Adicionar arquivo ZIP</strong>.</p><p>O Plus pode permitir importar a skill sem liberar a conexão direta à API. Nesse caso, use o portal para preparar a consulta.</p></div>
-<fieldset id="cred"><legend>Acesso individual</legend><div class="row"><label>Usuário<input id="usuario" autocomplete="username" required maxlength="40" autocapitalize="none"></label><label>Senha do portal<input id="senha" autocomplete="current-password" type="password" required></label></div><p class="hint">Use o acesso fornecido pelo responsável da área. Não é preciso ter conta no GitHub ou Supabase.</p></fieldset>
-<button class="primary" id="buscar">Preparar análise <span>→</span></button>
-<button class="link" type="submit" id="soSkill" hidden>Baixar só as instruções da skill (.zip)</button>
+<div hidden id="opcoes"><h2>Qual modo escolher?</h2><p><strong>1. ChatGPT Desktop / Contas com MCP habilitado:</strong> baixe o plugin abaixo, importe o ZIP em <strong>Plugins → + → Adicionar arquivo ZIP</strong> e autentique uma única vez na janela segura.</p><p><strong>2. ChatGPT Web sem MCP ou ChatGPT Gratuito:</strong> use o <a href="#consulta" class="link-inline">Workbench de Consultas</a> para copiar ou baixar o dossiê auditado em 1 clique, sem erros de leitura de link.</p></div>
+<fieldset id="cred"><legend>Acesso individual da área</legend><div class="row"><label>Usuário<input id="usuario" autocomplete="username" required maxlength="40" autocapitalize="none"></label><label>Senha individual<input id="senha" autocomplete="current-password" type="password" required></label></div><p class="hint">Não é necessário criar conta no GitHub ou Supabase nem instalar Python/Node.</p></fieldset>
+<button class="primary" id="buscar">Preparar dossiê auditado <span>→</span></button>
+<button class="link" type="submit" id="soSkill" hidden>Baixar apenas as instruções da skill (.zip)</button>
 </form>
 <section hidden id="previa">
-<label for="texto">Revise o conteúdo</label><p class="hint">Edite ou remova trechos confidenciais e dados pessoais. Só o texto abaixo será disponibilizado ao ChatGPT.</p>
-<textarea id="texto" rows="13" maxlength="18000"></textarea>
-<label class="agree"><input id="aprovar" type="checkbox">Autorizo o compartilhamento deste texto com o ChatGPT. Qualquer pessoa com o link poderá lê-lo por até 3 minutos. O chat pode reter uma cópia.</label>
-<button class="primary" disabled id="gerar">Criar link de 3 minutos</button>
-<button class="link" id="voltar">Editar pergunta</button>
+<label for="texto">Revise o dossiê auditado antes de enviar à IA</label><p class="hint">Confira os campos, comentários do Jira e trechos normativos coletados. Você pode editar ou remover qualquer informação antes de copiar para o ChatGPT.</p>
+<textarea id="texto" rows="14" maxlength="30000"></textarea>
+<label class="agree"><input id="aprovar" type="checkbox">Revisei o conteúdo acima e confirmo que está adequado para análise na minha sessão do ChatGPT.</label>
+<button class="primary" type="button" disabled id="copiarAbrir">Copiar dossiê e abrir ChatGPT (Recomendado) <span>↗</span></button>
+<div class="actions-secondary">
+  <button class="secondary-btn" type="button" disabled id="baixarMd">Baixar arquivo .md para anexar ↓</button>
+  <button class="link" type="button" id="voltar">← Nova pergunta</button>
+</div>
 </section>
-<section hidden id="pronto"><h2>Consulta preparada</h2><p>Abra o ChatGPT e clique em <strong>Enviar</strong> na pergunta preenchida. Aguarde a leitura antes de revogar o link.</p><a id="abrir" class="primary" target="_blank" rel="noreferrer noopener">Abrir no ChatGPT <span>↗</span></a><p id="tempo"></p><button class="link" id="revogar">Revogar link e voltar</button></section>
 <p role="status" id="status"></p>
 </section>
-<aside hidden id="instrucoes"><h2>Como instalar</h2>
-<ol><li><b>Entre com seu acesso da área</b><p>Baixe o plugin. Guarde o ZIP sem descompactar.</p></li><li><b>Importe no ChatGPT</b><p>Em Plugins, adicione o ZIP. A cópia é pessoal e não recebe novas versões automaticamente.</p></li><li><b>Teste em um novo chat</b><p>Selecione Especialista em Regras CCEE e faça sua pergunta. Autorize a API apenas na janela de conexão. Nunca envie senhas no chat.</p></li></ol>
-<hr><a href="#consulta" class="link">Usar o portal de consultas →</a></aside>
-<aside id="ajuda"><a href="#instalar" class="link">Baixar o plugin para ChatGPT →</a><h2>Como funciona</h2>
-<ol><li><b>Faça sua pergunta</b><p>A API consulta a Appfire e o acervo de regras conforme o assunto.</p></li><li><b>Confira os trechos</b><p>Você decide o que pode ser compartilhado.</p></li><li><b>Abra o ChatGPT</b><p>Envie a pergunta preenchida. A leitura do link depende da busca na web disponível na conta.</p></li></ol>
-<hr><h2>Primeira vez aqui?</h2><p>Experimente com uma simulação fictícia, sem login ou dados internos.</p>
-<a id="demo" class="link" target="_blank" rel="noreferrer noopener">Testar exemplo no ChatGPT ↗</a>
+<aside hidden id="instrucoes"><h2>Instalação em 4 passos</h2>
+<ol><li><b>Baixe o pacote (.zip)</b><p>Entre com seu usuário individual e salve o arquivo sem descompactar.</p></li><li><b>Adicione em Plugins</b><p>No ChatGPT (preferencialmente Desktop ou Web compatível), abra <strong>Plugins → + → Adicionar arquivo ZIP</strong>.</p></li><li><b>Autentique uma vez</b><p>Clique em <strong>Autenticar</strong> no conector <code>regras-ccee</code> usando seu mesmo usuário e senha na janela segura (sessão renovável por 30 dias).</p></li><li><b>Pergunte normalmente</b><p>Selecione <strong>Especialista em Regras CCEE</strong> e digite sua solicitação em português.</p></li></ol>
+<hr><a href="#consulta" class="link">Usar o Workbench 1-Clique no navegador →</a></aside>
+<aside id="ajuda"><a href="#instalar" class="link">Instalar o plugin 3.0 no ChatGPT →</a><h2>Como funciona o Workbench</h2>
+<ol><li><b>Digite sua pergunta</b><p>O servidor consulta em tempo real o Jira (todos os campos e comentários na Appfire), o grafo de dependências e os PDFs oficiais.</p></li><li><b>Revise com transparência</b><p>O dossiê traz datas UTC, versões, páginas e as diretrizes metodológicas da CCEE já embutidas.</p></li><li><b>Cole ou anexe em 1 clique</b><p>Funciona no ChatGPT Plus Web e no ChatGPT Gratuito, sem falhas de abertura de links temporários.</p></li></ol>
 </aside></div>
-<footer>Uso interno · Confirme cálculos e vigência no PDF aplicável antes de tomar decisões.</footer>
+<footer>Uso institucional GRPC/CCEE · Em qualquer divergência, o PDF oficial da versão aplicável prevalece sempre.</footer>
 </main></body></html>
